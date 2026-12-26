@@ -164,33 +164,51 @@
 			}
 
 			.drawer-toggle {
-				display: block;
+				display: flex;
+				align-items: center;
+				justify-content: center;
 				position: fixed;
-				top: 12px;
-				left: 12px;
+				top: calc(10px + env(safe-area-inset-top, 0px));
+				left: calc(10px + env(safe-area-inset-left, 0px));
 				z-index: 9999;
-				width: 44px;
-				height: 44px;
+				width: 48px;
+				height: 48px;
 				min-height: 0;
 				margin: 0;
 				padding: 0;
-				border: 0;
-				border-radius: 0;
-				background: transparent;
-				background-color: transparent;
-				box-shadow: none;
+				border: 1px solid rgba(38, 56, 74, .12);
+				border-radius: 14px;
+				background: rgba(255, 255, 255, .88);
+				-webkit-backdrop-filter: blur(12px) saturate(1.4);
+				backdrop-filter: blur(12px) saturate(1.4);
+				box-shadow: 0 4px 16px rgba(38, 56, 74, .16);
 				color: #26384a;
 				line-height: 0;
+				cursor: pointer;
+				touch-action: manipulation;
 				-webkit-appearance: none;
 				appearance: none;
 				-webkit-tap-highlight-color: transparent;
+				transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+			}
+
+			.drawer-toggle:active {
+				transform: scale(.94);
+				background: rgba(255, 255, 255, .96);
+				box-shadow: 0 2px 8px rgba(38, 56, 74, .18);
+			}
+
+			.drawer-toggle:focus-visible {
+				outline: 2px solid #3a7bd5;
+				outline-offset: 2px;
 			}
 
 			.drawer-toggle svg {
 				display: block;
-				width: 24px;
-				height: 24px;
-				margin: 10px;
+				width: 22px;
+				height: 22px;
+				margin: 0;
+				pointer-events: none;
 			}
 
 			.drawer-overlay {
